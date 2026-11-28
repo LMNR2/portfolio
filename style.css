@@ -1,102 +1,341 @@
-/* Gaya Polos & Minimalis */
+/* Reset & Variabel Warna */
 :root {
-    --bg-color: #ffffff;
-    --text-color: #111111;
-    --muted-color: #666666;
-    --border-color: #eaeaea;
+  --bg-yellow: #ffe259;
+  --bg-black: #000000;
+  --accent-teal: #00c4a7;
+  --text-dark: #111111;
+  --text-light: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    line-height: 1.6;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-yellow);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
 .container {
-    max-width: 640px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  background-color: var(--bg-black);
+  height: 92px;
+  border-bottom-left-radius: 26px;
+  border-bottom-right-radius: 26px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 100;
+}
+
+.nav-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo Lingkaran dengan Efek Offset Putih */
+.logo {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  background-color: var(--bg-yellow);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--bg-black);
+  font-weight: 800;
+  font-size: 1.4rem;
+  box-shadow: 3px 2px 0px var(--text-light);
+  transition: transform 0.2s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+/* Menu Links Desktop */
+.nav-links {
+  display: flex;
+  gap: 42px;
+  margin-right: 40px;
+}
+
+.nav-links a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--bg-yellow);
+}
+
+/* Hamburger & Mobile Menu */
+.menu-toggle {
+  display: none;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 24px;
+  height: 2px;
+  background-color: var(--text-light);
+  border-radius: 2px;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+/* ================= HERO SECTION ================= */
+.hero {
+  min-height: calc(100vh - 92px);
+  display: flex;
+  align-items: center;
+  padding: 50px 0;
+}
+
+.hero-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* Kolom Kiri: Teks & Tombol */
+.hero-content {
+  flex: 1;
+}
+
+.hero-content h1 {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--text-dark);
+  margin-bottom: 14px;
+  letter-spacing: -0.5px;
+}
+
+.hero-content .subtitle {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #222222;
+  margin-bottom: 34px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  background-color: var(--bg-black);
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 13px 32px;
+  border-radius: 10px;
+  box-shadow: 4px 5px 0px var(--accent-teal);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 3px 0px var(--accent-teal);
+}
+
+/* Kolom Kanan: Kartu Gambar & Sosial Media */
+.hero-visual {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.profile-card {
+  width: 350px;
+  height: 450px;
+  background-color: var(--accent-teal);
+  border: 2px solid var(--bg-black);
+  border-radius: 8px;
+  box-shadow: 8px 8px 0px var(--bg-black);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.profile-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Deretan Ikon Sosial Media Bulat Putih */
+.social-icons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.social-icons a {
+  width: 56px;
+  height: 56px;
+  background-color: var(--text-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.social-icons a:hover {
+  transform: translateY(-3px);
+}
+
+/* Warna lembut tiap ikon menyerupai desain */
+.social-icons a:nth-child(1) { color: #666666; } /* Instagram */
+.social-icons a:nth-child(2) { color: #7a8fa6; } /* Facebook */
+.social-icons a:nth-child(3) { color: #8bb8d8; } /* Twitter */
+.social-icons a:nth-child(4) { color: #777777; } /* YouTube */
+
+/* ================= RESPONSIVE MOBILE (Sesuai Preview Kanan) ================= */
+@media (max-width: 860px) {
+  .container {
+    padding: 0 24px;
+  }
+
+  .navbar {
+    height: 76px;
+    border-bottom-left-radius: 22px;
+    border-bottom-right-radius: 22px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  /* Dropdown Menu Mobile saat Hamburger diklik */
+  .menu-toggle:checked ~ .mobile-menu {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 76px;
+    left: 0;
     width: 100%;
-    padding: 60px 20px;
-}
+    background-color: var(--bg-black);
+    padding: 20px 24px;
+    gap: 16px;
+    border-bottom-left-radius: 22px;
+    border-bottom-right-radius: 22px;
+  }
 
-header {
-    margin-bottom: 50px;
-}
-
-h1 {
-    font-size: 24px;
+  .mobile-menu a {
+    color: var(--text-light);
+    text-decoration: none;
     font-weight: 600;
-    margin: 0 0 8px 0;
-}
+    font-size: 1rem;
+  }
 
-.tagline {
-    color: var(--muted-color);
-    font-size: 16px;
-    margin: 0;
-}
+  /* Susunan Vertikal Mobile: Teks -> Gambar & Sosmed -> Tombol */
+  .hero {
+    padding: 32px 0 48px;
+    align-items: flex-start;
+  }
 
-section {
-    margin-bottom: 40px;
-}
+  .hero-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
 
-h2 {
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--muted-color);
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 8px;
-    margin-bottom: 20px;
-}
+  /* Menggunakan display: contents agar tombol bisa dipindah ke paling bawah */
+  .hero-content {
+    display: contents;
+  }
 
-p {
-    margin: 0 0 16px 0;
-}
+  .hero-content h1 {
+    order: 1;
+    font-size: 2.6rem;
+    margin-bottom: 0;
+  }
 
-.project-item, .exp-item {
-    margin-bottom: 24px;
-}
-
-.project-title, .exp-title {
-    font-weight: 600;
-    display: inline-block;
+  .hero-content .subtitle {
+    order: 2;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-top: -14px;
     margin-bottom: 4px;
-}
+    max-width: 180px; /* Membuat teks turun 2 baris seperti di preview mobile */
+  }
 
-.project-desc, .exp-desc {
-    color: var(--muted-color);
-    font-size: 15px;
-    margin: 0;
-}
+  .hero-visual {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 16px;
+  }
 
-a {
-    color: var(--text-color);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
+  .profile-card {
+    width: 100%;
+    max-width: 260px;
+    height: 330px;
+    box-shadow: 6px 6px 0px var(--bg-black);
+  }
 
-a:hover {
-    color: var(--muted-color);
-}
+  .social-icons {
+    gap: 12px;
+  }
 
-ul {
-    padding-left: 20px;
-    margin: 0;
-}
+  .social-icons a {
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+  }
 
-li {
-    margin-bottom: 8px;
-    color: var(--muted-color);
-}
+  .hero-buttons {
+    order: 4;
+    width: 100%;
+    gap: 14px;
+    margin-top: 8px;
+  }
 
-footer {
-    margin-top: 60px;
-    font-size: 14px;
-    color: var(--muted-color);
-    border-top: 1px solid var(--border-color);
-    padding-top: 20px;
+  .btn {
+    padding: 11px 22px;
+    font-size: 0.9rem;
+    box-shadow: 3px 4px 0px var(--accent-teal);
+  }
 }
